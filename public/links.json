@@ -3,52 +3,46 @@
     {
       "label": "Final Challenge",
       "slug": "final-challenge",
-      "folders": [
+      "links": [
         {
-          "label": "Important Link",
-          "slug": "important-link",
-          "links": [
-            {
-              "label": "Figma boy",
-              "href": "https://www.figma.com/files/team/1162740629075097411/folder/661653356?fuid=1150229855591586069"
-            },
-            {
-              "label": "Miro",
-              "href": "https://miro.com/app/board/uXjVHmrDhPQ=/?share_link_id=273398416544"
-            },
-            {
-              "label": "Confluence",
-              "href": "https://da-bsd-s26.atlassian.net/wiki/x/rIBlD"
-            },
-            {
-              "label": "Jira",
-              "href": "https://rekad.atlassian.net/jira/software/projects/FP/boards/3?filter=&groupBy=none"
-            },
-            {
-              "label": "Gathertown",
-              "href": "https://app.v2.gather.town/app/94e29618-d456-4b0f-af16-5f5e7f1b1269?copysource=inviteYourTeam"
-            },
-            {
-              "label": "Milestone Submission",
-              "href": "https://iosda.link/c9c7milestone"
-            },
-            {
-              "label": "Airtable Final Challenge",
-              "href": "https://airtable.com/appCQ37bsPC9PxpGk/pagZVDN1oDnMtUaHb"
-            },
-            {
-              "label": "Gdrive",
-              "href": "https://drive.google.com/drive/folders/119sGBsYE-IJ8pHpihzH_vAyJN76k4VRo?usp=sharing"
-            },
-            {
-              "label": "Spreadsheet Survei Oppor",
-              "href": "https://docs.google.com/spreadsheets/d/1gwDajqw0kW2rhM2q_TQeFrureZp6JLrn0Nu2gKnrRMo/edit?usp=sharing"
-            },
-            {
-              "label": "Gform Survei Oppor",
-              "href": "https://docs.google.com/forms/d/1b0WY0XfzidbB-EJ9Sd5cs3qnljA6DRW-FXuuPEvFrNk/edit"
-            }
-          ]
+          "label": "Figma boy",
+          "href": "https://www.figma.com/files/team/1162740629075097411/folder/661653356?fuid=1150229855591586069"
+        },
+        {
+          "label": "Miro",
+          "href": "https://miro.com/app/board/uXjVHmrDhPQ=/?share_link_id=273398416544"
+        },
+        {
+          "label": "Confluence",
+          "href": "https://da-bsd-s26.atlassian.net/wiki/x/rIBlD"
+        },
+        {
+          "label": "Jira",
+          "href": "https://rekad.atlassian.net/jira/software/projects/FP/boards/3?filter=&groupBy=none"
+        },
+        {
+          "label": "Gathertown",
+          "href": "https://app.v2.gather.town/app/94e29618-d456-4b0f-af16-5f5e7f1b1269?copysource=inviteYourTeam"
+        },
+        {
+          "label": "Milestone Submission",
+          "href": "https://iosda.link/c9c7milestone"
+        },
+        {
+          "label": "Airtable Final Challenge",
+          "href": "https://airtable.com/appCQ37bsPC9PxpGk/pagZVDN1oDnMtUaHb"
+        },
+        {
+          "label": "Gdrive",
+          "href": "https://drive.google.com/drive/folders/119sGBsYE-IJ8pHpihzH_vAyJN76k4VRo?usp=sharing"
+        },
+        {
+          "label": "Spreadsheet Survei Oppor",
+          "href": "https://docs.google.com/spreadsheets/d/1gwDajqw0kW2rhM2q_TQeFrureZp6JLrn0Nu2gKnrRMo/edit?usp=sharing"
+        },
+        {
+          "label": "Gform Survei Oppor",
+          "href": "https://docs.google.com/forms/d/1b0WY0XfzidbB-EJ9Sd5cs3qnljA6DRW-FXuuPEvFrNk/edit"
         }
       ]
     }
