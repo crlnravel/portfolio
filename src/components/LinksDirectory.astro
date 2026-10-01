@@ -1,0 +1,323 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+interface Props {
+	folderPath?: string[];
+	folderName?: string;
+	folderDescription?: string;
+	breadcrumbs?: Array<{ label: string; href: string }>;
+}
+
+const {
+	folderPath = [],
+	folderName = 'Links',
+	folderDescription,
+	breadcrumbs = [],
+} = Astro.props;
+const canonicalPath = folderPath.length
+	? `/links/${folderPath.map((segment) => encodeURIComponent(segment)).join('/')}`
+	: '/links';
+const description = folderDescription || (folderPath.length
+	? `Browse folders and links in ${folderName}.`
+	: 'A collection of links from Carleano Ravelza Wongso.');
+---
+
+<Layout
+	title={`${folderName}${folderPath.length ? ' — Links' : ''} — Carleano Ravelza Wongso`}
+	description={description}
+	canonicalPath={canonicalPath}
+>
+	<main id="main" class="links-page">
+		<div class="links-shell">
+			<section class="links-content" aria-labelledby="links-heading">
+				{folderPath.length > 0 && (
+					<nav class="links-breadcrumbs" aria-label="Breadcrumb">
+						<ol>
+							<li><a href="/links">Links</a></li>
+							{breadcrumbs.map((crumb) => (
+								<li><a href={crumb.href}>{crumb.label}</a></li>
+							))}
+							<li><span aria-current="page">{folderName}</span></li>
+						</ol>
+					</nav>
+				)}
+				<h1 id="links-heading" class="links-heading">{folderName}</h1>
+				<div
+					class="links-list"
+					data-links-list
+					data-folder-path={JSON.stringify(folderPath)}
+					aria-busy="true"
+				>
+					<div class="links-loading" data-links-loading>
+						<span class="links-loading-mark" aria-hidden="true"></span>
+						<span>Loading link index</span>
+					</div>
+				</div>
+				<p class="links-status" data-links-status role="status" hidden></p>
+				<noscript>
+					<p class="links-noscript">Enable JavaScript to load the public link list.</p>
+				</noscript>
+			</section>
+			<a class="links-portfolio-link" href="/">Visit my portfolio <span aria-hidden="true">↗</span></a>
+		</div>
+	</main>
+
+	<script>
+		const list = document.querySelector<HTMLElement>('[data-links-list]');
+		const loading = document.querySelector<HTMLElement>('[data-links-loading]');
+		const status = document.querySelector<HTMLElement>('[data-links-status]');
+		const folderSlugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+		const chainPath = 'M9.17 14.83 7.05 16.95a3 3 0 0 1-4.24-4.24l3.54-3.54a3 3 0 0 1 4.24 0';
+		const chainPathTwo = 'm14.83 9.17 2.12-2.12a3 3 0 0 1 4.24 4.24l-3.54 3.54a3 3 0 0 1-4.24 0';
+		const chainPathThree = 'm8 12 8-8m0 8-8 8';
+
+		function createSvg(paths: string[], className: string) {
+			const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+			svg.setAttribute('viewBox', '0 0 24 24');
+			svg.setAttribute('aria-hidden', 'true');
+			svg.setAttribute('focusable', 'false');
+			svg.classList.add(className);
+
+			paths.forEach((pathData) => {
+				const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+				path.setAttribute('d', pathData);
+				path.setAttribute('fill', 'none');
+				path.setAttribute('stroke', 'currentColor');
+				path.setAttribute('stroke-width', '1.5');
+				path.setAttribute('stroke-linecap', 'round');
+				path.setAttribute('stroke-linejoin', 'round');
+				svg.append(path);
+			});
+
+			return svg;
+		}
+
+		function createLinkIcon() {
+			return createSvg([chainPath, chainPathTwo, chainPathThree], 'links-item-icon-svg');
+		}
+
+		function createFolderIcon() {
+			return createSvg(
+				['M3.5 7.5A1.5 1.5 0 0 1 5 6h4l2 2h8A1.5 1.5 0 0 1 20.5 9.5v7A1.5 1.5 0 0 1 19 18H5a1.5 1.5 0 0 1-1.5-1.5z'],
+				'links-item-icon-svg',
+			);
+		}
+
+		function createArrowIcon() {
+			const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+			svg.setAttribute('viewBox', '0 0 20 20');
+			svg.setAttribute('aria-hidden', 'true');
+			svg.setAttribute('focusable', 'false');
+			svg.classList.add('links-item-arrow');
+			const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+			path.setAttribute('d', 'M3 10h13M11 5l5 5-5 5');
+			path.setAttribute('fill', 'none');
+			path.setAttribute('stroke', 'currentColor');
+			path.setAttribute('stroke-width', '1.6');
+			path.setAttribute('stroke-linecap', 'round');
+			path.setAttribute('stroke-linejoin', 'round');
+			svg.append(path);
+			return svg;
+		}
+
+		function createItemCopy(labelText: string, descriptionText?: string) {
+			const copy = document.createElement('span');
+			copy.className = 'links-item-copy';
+
+			const label = document.createElement('span');
+			label.className = 'links-item-label';
+			label.textContent = labelText;
+			copy.append(label);
+
+			if (descriptionText) {
+				const description = document.createElement('span');
+				description.className = 'links-item-description';
+				description.textContent = descriptionText;
+				copy.append(description);
+			}
+
+			return copy;
+		}
+
+		function resolveImage(value: unknown) {
+			if (typeof value !== 'string' || !value.trim()) return null;
+
+			try {
+				const url = new URL(value, window.location.origin);
+				if (!['http:', 'https:'].includes(url.protocol)) return null;
+				return url.href;
+			} catch {
+				return null;
+			}
+		}
+
+		function createLinkVisual(imageSource: unknown) {
+			const icon = document.createElement('span');
+			icon.className = 'links-item-icon';
+			const imageHref = resolveImage(imageSource);
+
+			if (!imageHref) {
+				icon.append(createLinkIcon());
+				return icon;
+			}
+
+			icon.classList.add('links-item-icon--image');
+			const image = document.createElement('img');
+			image.className = 'links-item-image';
+			image.src = imageHref;
+			image.alt = '';
+			image.loading = 'lazy';
+			image.decoding = 'async';
+			image.referrerPolicy = 'no-referrer';
+			image.addEventListener('error', () => {
+				icon.classList.remove('links-item-icon--image');
+				icon.replaceChildren(createLinkIcon());
+			}, { once: true });
+			icon.append(image);
+
+			return icon;
+		}
+
+		function resolveHref(value: unknown) {
+			if (typeof value !== 'string' || !value.trim()) return null;
+
+			try {
+				const url = new URL(value, window.location.origin);
+				if (!['http:', 'https:', 'mailto:'].includes(url.protocol)) return null;
+				return {
+					href: url.href,
+					external: url.protocol === 'http:' || url.protocol === 'https:',
+				};
+			} catch {
+				return null;
+			}
+		}
+
+		function createLinkItem(item: any) {
+			if (!item || typeof item.label !== 'string') return null;
+
+			const resolved = resolveHref(item.href);
+			if (!resolved) return null;
+
+			const anchor = document.createElement('a');
+			anchor.className = 'links-item';
+			anchor.href = resolved.href;
+			if (resolved.external) {
+				anchor.target = '_blank';
+				anchor.rel = 'noreferrer';
+			}
+
+			const description = typeof item.description === 'string' && item.description.trim()
+				? item.description.trim()
+				: undefined;
+			anchor.append(createLinkVisual(item.image), createItemCopy(item.label, description), createArrowIcon());
+			return anchor;
+		}
+
+		function createFolderItem(folder: any, parentPath: string[]) {
+			if (
+				!folder ||
+				typeof folder.slug !== 'string' ||
+				!folderSlugPattern.test(folder.slug) ||
+				typeof folder.label !== 'string' ||
+				!folder.label.trim()
+			) return null;
+
+			const anchor = document.createElement('a');
+			anchor.className = 'links-item links-folder-item';
+			const path = [...parentPath, folder.slug].map(encodeURIComponent);
+			anchor.href = `/links/${path.join('/')}`;
+
+			const icon = document.createElement('span');
+			icon.className = 'links-item-icon links-item-icon--folder';
+			icon.append(createFolderIcon());
+
+			const childFolderCount = Array.isArray(folder.folders)
+				? folder.folders.filter((child: any) => child && typeof child.label === 'string' && typeof child.slug === 'string' && folderSlugPattern.test(child.slug)).length
+				: 0;
+			const childLinkCount = Array.isArray(folder.links) ? folder.links.length : 0;
+			const contents = [
+				childFolderCount ? `${childFolderCount} ${childFolderCount === 1 ? 'folder' : 'folders'}` : '',
+				childLinkCount ? `${childLinkCount} ${childLinkCount === 1 ? 'link' : 'links'}` : '',
+			].filter(Boolean).join(' · ');
+			const description = typeof folder.description === 'string' && folder.description.trim()
+				? folder.description.trim()
+				: contents || 'Empty folder';
+
+			anchor.append(icon, createItemCopy(folder.label.trim(), description), createArrowIcon());
+			return anchor;
+		}
+
+		function createGroup(label: string, entries: HTMLElement[]) {
+			if (!entries.length) return null;
+			const section = document.createElement('section');
+			section.className = 'links-group';
+			section.setAttribute('aria-label', label);
+			const heading = document.createElement('h2');
+			heading.className = 'links-group-heading';
+			heading.textContent = label;
+			const items = document.createElement('div');
+			items.className = 'links-group-items';
+			items.append(...entries);
+			section.append(heading, items);
+			return section;
+		}
+
+		function showStatus(message: string) {
+			if (!status) return;
+			status.textContent = message;
+			status.hidden = false;
+		}
+
+		async function loadLinks() {
+			if (!list) return;
+
+			try {
+				const response = await fetch('/links.json', {
+					headers: { Accept: 'application/json' },
+				});
+				if (!response.ok) throw new Error(`Request failed with status ${response.status}`);
+
+				const payload = await response.json();
+				const folderPath = JSON.parse(list.dataset.folderPath || '[]') as string[];
+				let folder: any = null;
+				let childFolders = Array.isArray(payload?.folders) ? payload.folders : [];
+
+				for (const segment of folderPath) {
+					folder = childFolders.find((item: any) => item?.slug === segment && typeof item?.label === 'string');
+					if (!folder) {
+						showStatus('This folder is not available in the current link directory. Check its path in public/links.json.');
+						return;
+					}
+					childFolders = Array.isArray(folder.folders) ? folder.folders : [];
+				}
+
+				const folderEntries = childFolders
+					.map((item: any) => createFolderItem(item, folderPath))
+					.filter((item: HTMLElement | null): item is HTMLElement => item !== null);
+				const linkData = folder ? folder.links : payload?.links;
+				const linkEntries = (Array.isArray(linkData) ? linkData : [])
+					.map((item: any) => createLinkItem(item))
+					.filter((item: HTMLElement | null): item is HTMLElement => item !== null);
+				const groups = [createGroup('Folders', folderEntries), createGroup('Links', linkEntries)]
+					.filter((group): group is HTMLElement => group !== null);
+
+				if (!groups.length) {
+					showStatus(folder
+						? 'This folder is empty. Add links or folders in public/links.json.'
+						: 'No links or folders are published yet. Add one in public/links.json.');
+				} else {
+					list.replaceChildren(...groups);
+				}
+			} catch {
+				showStatus('The link list could not load. Check that public/links.json is available.');
+			} finally {
+				loading?.setAttribute('hidden', '');
+				list?.setAttribute('aria-busy', 'false');
+			}
+		}
+
+		loadLinks();
+	</script>
+</Layout>

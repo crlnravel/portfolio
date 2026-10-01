@@ -1,0 +1,25 @@
+---
+import LinksDirectory from '../../components/LinksDirectory.astro';
+import { getLinkFolderRoutes } from '../../lib/link-directory';
+
+export function getStaticPaths() {
+	return getLinkFolderRoutes().map((folder) => ({
+		params: { path: folder.path.join('/') },
+		props: {
+			folderPath: folder.path,
+			folderName: folder.label,
+			folderDescription: folder.description,
+			breadcrumbs: folder.breadcrumbs,
+		},
+	}));
+}
+
+const { folderPath, folderName, folderDescription, breadcrumbs } = Astro.props;
+---
+
+<LinksDirectory
+	folderPath={folderPath}
+	folderName={folderName}
+	folderDescription={folderDescription}
+	breadcrumbs={breadcrumbs}
+/>
