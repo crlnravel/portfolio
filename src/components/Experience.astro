@@ -1,16 +1,11 @@
 ---
+// Most recent first, by end date (ongoing roles first, newest start date first among them).
 const roles = [
 	{
 		role: 'Product Researcher & Developer',
 		company: 'Apple Developer Academy',
 		date: 'Mar 2026 — Present',
 		detail: 'Designing and developing native Apple-platform applications with SwiftUI. The work moves through user research, rapid prototypes, usability tests, and close collaboration with multidisciplinary teams.',
-	},
-	{
-		role: 'Software Engineer Intern',
-		company: 'QuorumAI',
-		date: 'Mar — Nov 2025',
-		detail: 'Built production backend services in Go for AI-powered meeting workflows, shaped REST APIs and microservices, and optimized PostgreSQL paths that contributed to an approximate 40% reduction in API latency.',
 	},
 	{
 		role: 'Web Developer',
@@ -24,65 +19,37 @@ const roles = [
 		date: 'Nov — Dec 2025',
 		detail: 'Mentored professionals through applied AI and machine-learning projects, with emphasis on model evaluation, experimentation, and connecting technical results to practical business needs.',
 	},
+	{
+		role: 'Software Engineer Intern',
+		company: 'QuorumAI',
+		date: 'Mar — Nov 2025',
+		detail: 'Built production backend services in Go for AI-powered meeting workflows, shaped REST APIs and microservices, and optimized PostgreSQL paths that contributed to an approximate 40% reduction in API latency.',
+	},
 ];
 ---
 
-	<section class="section shell experience-section" id="experience" data-section>
+<section class="section shell experience-section" id="experience" data-section>
 	<div class="experience-head" data-reveal>
-		<div>
-			<span class="eyebrow">03 · Experience</span>
-			<h2 class="section-title">Shipping real products</h2>
-		</div>
+		<svg class="shape shape-sparkle exp-shape" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3c1.6 11.4 9.6 19.4 21 21-11.4 1.6-19.4 9.6-21 21-1.6-11.4-9.6-19.4-21-21C14.4 22.4 22.4 14.4 24 3Z" /></svg>
+		<h2 class="section-title">My <em class="hand-word">Experience</em></h2>
 	</div>
 
-	<div class="experience-tiles" data-reveal>
+	<ol class="timeline" data-reveal>
 		{roles.map((item, index) => (
-			<button
-				class="experience-tile"
-				type="button"
-				aria-haspopup="dialog"
-				aria-expanded="false"
-				aria-controls={`experience-dialog-${index}`}
-				data-experience-button
-			>
-				<span class="experience-tile-top">
-					<span class="experience-tile-index">0{index + 1} / ROLE</span>
-					<span class="experience-tile-title">{item.company}</span>
-				</span>
-				<span class="experience-tile-footer">
-					<span class="experience-tile-role">{item.role}</span>
-					<span class="experience-tile-date">{item.date}</span>
-				</span>
-			</button>
-		))}
-	</div>
-
-	<div class="experience-dialogs">
-		{roles.map((item, index) => (
-			<dialog
-				class="experience-dialog"
-				id={`experience-dialog-${index}`}
-				aria-modal="true"
-				aria-labelledby={`experience-dialog-title-${index}`}
-				data-experience-dialog
-			>
-				<div class="experience-dialog-shell">
-					<div class="experience-dialog-meta">
-						<span>0{index + 1} · Experience</span>
-					</div>
-					<div class="experience-dialog-content">
-						<p class="experience-dialog-company">{item.company}</p>
-						<h3 id={`experience-dialog-title-${index}`}>{item.role}</h3>
-						<p class="experience-dialog-date">{item.date}</p>
-						<p class="experience-dialog-detail">{item.detail}</p>
-					</div>
-					<form method="dialog">
-						<button class="experience-dialog-close" type="submit" aria-label="Close dialog" data-gallery-close>
-							<span aria-hidden="true">×</span>
-						</button>
-					</form>
+			<li class="timeline-item">
+				<p class="timeline-date">{item.date}</p>
+				<span class="timeline-dot" aria-hidden="true"></span>
+				<div class="timeline-body">
+					<h3 class="timeline-company">{item.company}</h3>
+					<p class="timeline-role">{item.role}</p>
+					<p class="timeline-detail">{item.detail}</p>
 				</div>
-			</dialog>
+				{index < roles.length - 1 && (
+					<svg class="timeline-snake" viewBox="-10 0 120 100" preserveAspectRatio="none" aria-hidden="true">
+						<path d="M0 0C0 62 100 38 100 100" />
+					</svg>
+				)}
+			</li>
 		))}
-	</div>
+	</ol>
 </section>

@@ -1,30 +1,83 @@
 ---
-import Arrow from '../components/Arrow.astro';
 import Experience from '../components/Experience.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import TechMarquee from '../components/TechMarquee.astro';
 import Work from '../components/Work.astro';
 import Layout from '../layouts/Layout.astro';
+
+// Hero typing: each letter appears STEP ms after the previous one, "Ravel" is written by hand.
+const STEP = 16;
+const WRITE = 1750;
+let t = 250;
+const typed = (text: string) =>
+	[...text].map((c) => {
+		const item = { c, d: t };
+		if (c !== ' ') t += STEP;
+		return item;
+	});
+const hi = typed('Hi!');
+const thisIs = typed('This is');
+const photoDelay = (t += 40);
+const ravelDelay = photoDelay + 260;
+t = ravelDelay + WRITE;
+const dot = typed('.');
+const line2 = typed('I am a Product Manager');
+const line3 = typed('and a Software Engineer');
+const heroDone = t;
 ---
 
 <Layout>
 	<a class="skip-link" href="#main">Skip to main content</a>
 	<SiteHeader />
-	<aside class="progress-rail" aria-hidden="true">
-		<div class="rail-line"><div class="rail-fill" data-progress></div></div>
-	</aside>
 
 	<main id="main">
-		<section class="hero shell" id="home" data-section>
+		<section class="hero shell" id="home" data-section style={`--hero-done:${heroDone}ms`}>
 			<div class="hero-grid">
-				<div class="hero-copy hero-enter">
-					<h1 class="display">I build software that stays reliable as <em>ideas</em> become products.</h1>
+				<div class="hero-copy">
+					<svg class="shape shape-star hero-shape-1" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l5.9 12.2 13.4 1.9-9.7 9.4 2.3 13.3L24 34.5 12.1 40.8l2.3-13.3-9.7-9.4 13.4-1.9Z" /></svg>
+					<svg class="shape shape-moon hero-shape-2" viewBox="0 0 48 48" aria-hidden="true"><path d="M31 5C17 6 8 17 8 28c0 9 7 16 16 16 8 0 14-4 17-11-12 1-21-8-21-18 0-4 1-7 3-10Z" /></svg>
+					<svg class="shape shape-sparkle hero-shape-3" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3c1.6 11.4 9.6 19.4 21 21-11.4 1.6-19.4 9.6-21 21-1.6-11.4-9.6-19.4-21-21C14.4 22.4 22.4 14.4 24 3Z" /></svg>
+					<h1 class="display" aria-label="Hi! This is Ravel. I am a Product Manager and a Software Engineer">
+						<span aria-hidden="true">
+							<span class="display-line">
+								{hi.map(({ c, d }) => <span class="ch" style={`--d:${d}ms`}>{c}</span>)}
+								<span class="sp"> </span>
+								{thisIs.map(({ c, d }) => c === ' ' ? <span class="sp"> </span> : <span class="ch" style={`--d:${d}ms`}>{c}</span>)}
+								<span class="sp"> </span><span class="hero-photo" style={`--d:${photoDelay}ms`}><img src="/ravelfoto.webp" alt="" width="112" height="112" fetchpriority="high" /></span><span class="sp"> </span><span class="ravel-write" style={`--d:${ravelDelay}ms`}>
+								<svg viewBox="28 52 396 170" aria-hidden="true" focusable="false">
+									<defs>
+										<mask id="ravel-mask" maskUnits="userSpaceOnUse" x="28" y="52" width="396" height="170">
+											<g class="ravel-pen">
+									<path pathLength="1" style="--at:0ms;--len:150ms;--w:32" d="M79 72C72 108 58 150 47 207" />
+									<path pathLength="1" style="--at:170ms;--len:300ms;--w:32" d="M77 74C92 68 120 66 137 82C152 98 144 124 118 137C103 145 92 148 82 152" />
+									<path pathLength="1" style="--at:500ms;--len:150ms;--w:32" d="M82 152C92 170 106 187 131 207" />
+									<path pathLength="1" style="--at:700ms;--len:190ms;--w:32" d="M203 132C178 132 156 160 153 182C152 195 166 197 180 188C192 180 200 166 206 150" />
+									<path pathLength="1" style="--at:890ms;--len:120ms;--w:32" d="M204 132C210 152 214 172 222 186C224 190 227 192 228 192" />
+									<path pathLength="1" style="--at:1060ms;--len:170ms" d="M246 130C250 150 252 168 258 184C268 176 282 152 292 138" />
+									<path pathLength="1" style="--at:1260ms;--len:270ms" d="M318 154C332 158 346 154 352 142C356 128 344 120 332 124C314 130 302 152 298 172C296 190 310 196 326 190C336 186 342 182 349 178" />
+									<path pathLength="1" style="--at:1580ms;--len:150ms" d="M406 74C398 110 384 150 373 190" />
+											</g>
+											<rect class="ravel-settle" x="28" y="52" width="396" height="170" fill="#fff" />
+										</mask>
+									</defs>
+									<text x="20" y="200" mask="url(#ravel-mask)">Ravel</text>
+								</svg>
+							</span>{dot.map(({ c, d }) => <span class="ch" style={`--d:${d + 0}ms`}>{c}</span>)}
+							</span>
+							<span class="sp"> </span>
+							<span class="display-line">{line2.map(({ c, d }) => c === ' ' ? <span class="sp"> </span> : <span class="ch" style={`--d:${d}ms`}>{c}</span>)}</span>
+							<span class="sp"> </span>
+							<span class="display-line">{line3.map(({ c, d }) => c === ' ' ? <span class="sp"> </span> : <span class="ch" style={`--d:${d}ms`}>{c}</span>)}</span>
+						</span>
+					</h1>
 				</div>
 				<div class="hero-side hero-enter hero-enter-delay">
 					<div>
+						<div class="hero-cta">
 						<div class="hero-actions">
-							<a class="button button-primary" href="#work">View selected work <Arrow /></a>
+							<a class="button button-primary" href="#work">View my work</a>
 							<a class="button" href="/Resume_CarleanoRavelzaWongso.pdf" download="Carleano-Ravelza-Wongso-CV.pdf">Download CV</a>
+						</div>
 						</div>
 						<div class="social-row">
 							<a href="https://github.com/crlnravel" target="_blank" rel="noreferrer" aria-label="GitHub profile" title="GitHub">
@@ -46,13 +99,18 @@ import Layout from '../layouts/Layout.astro';
 		<section class="about" id="about" data-section>
 			<div class="section shell">
 				<div class="about-grid" data-reveal>
-					<figure class="about-portrait">
-						<img src="/Ravel Profile.jpg" alt="Carleano Ravelza Wongso" loading="lazy" />
-					</figure>
+					<svg class="shape shape-moon about-shape" viewBox="0 0 48 48" aria-hidden="true"><path d="M31 5C17 6 8 17 8 28c0 9 7 16 16 16 8 0 14-4 17-11-12 1-21-8-21-18 0-4 1-7 3-10Z" /></svg>
+					<div class="about-media">
+						<figure class="about-portrait">
+							<img src="/ravelfoto-large.webp" alt="Carleano Ravelza Wongso" width="1080" height="1350" loading="lazy" />
+						</figure>
+					</div>
 					<div class="about-copy">
-						<span class="eyebrow">02 · About</span>
-						<h2 class="section-title">Hi, I'm Carl. I love to move fast and break things!</h2>
-						<p>Computer science student at Universitas Indonesia and software engineer building scalable web applications, backend systems, and AI-powered products with a focus on reliability and user experience.</p>
+						<h2 class="section-title">Hello, Internet <em class="hand-word">Stranger</em>!</h2>
+						<p>I'm Ravel, part software engineer, part product manager.</p>
+						<p>I've been building software for about <strong>three years</strong> now. Across different platforms, different roles, and a TON of questionable decisions.</p>
+						<p>But my favorite part has always been the people I get to work with. Still figuring things out tho.</p>
+						<p>Wanna build something together? <a class="inline-link" href="#contact">Just HMU!</a></p>
 					</div>
 				</div>
 			</div>
@@ -64,7 +122,6 @@ import Layout from '../layouts/Layout.astro';
 
 		<section class="section shell" id="recognition" data-section>
 			<div data-reveal>
-				<span class="eyebrow">05 · Achievements</span>
 				<h2 class="section-title">Selected achievements.</h2>
 			</div>
 			<div class="recognition-layout" data-reveal>
@@ -77,13 +134,16 @@ import Layout from '../layouts/Layout.astro';
 
 		<section class="contact" id="contact" data-section>
 			<div class="section shell contact-layout">
+				<svg class="shape shape-star contact-shape" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l5.9 12.2 13.4 1.9-9.7 9.4 2.3 13.3L24 34.5 12.1 40.8l2.3-13.3-9.7-9.4 13.4-1.9Z" /></svg>
 				<div data-reveal>
-					<span class="eyebrow">06 · Contact</span>
 					<h2 class="contact-title">Have an idea worth building?</h2>
-					<a class="button button-primary" href="mailto:carleanoravel@gmail.com">Get in touch <Arrow /></a>
+					<div class="contact-cta">
+						<a class="button button-primary" href="mailto:carleanoravel@gmail.com">Get in touch</a>
+						<p class="hand-note hand-note--contact" aria-hidden="true"><svg viewBox="0 0 64 40" fill="none"><path d="M60 30C44 34 22 30 8 12" /><path d="M6 22L8 10l12 3" /></svg><span>say hello!</span></p>
+					</div>
 				</div>
 				<aside class="contact-side" data-reveal>
-					<p>I’m always interested in software engineering opportunities, ambitious products, and conversations about systems, AI, and developer tools.</p>
+					<p>I'm always up for building something interesting, meeting good people, or nerding out about software, AI, and all things tech.</p>
 					<div class="contact-links">
 						<a href="mailto:carleanoravel@gmail.com"><span>carleanoravel@gmail.com</span><span>↗</span></a>
 						<a href="https://www.linkedin.com/in/carleano-ravelza-wongso/" target="_blank" rel="noreferrer"><span>LinkedIn</span><span>↗</span></a>
@@ -96,6 +156,6 @@ import Layout from '../layouts/Layout.astro';
 		</section>
 	</main>
 
-	<footer class="footer"><div class="shell footer-inner"><span>© 2026 Carleano Ravelza Wongso</span><span>Built with care</span></div></footer>
+	<footer class="footer"><div class="shell footer-inner"><span>© 2026 Carleano Ravelza Wongso</span></div></footer>
 	<script src="../scripts/portfolio.ts"></script>
 </Layout>

@@ -1,13 +1,9 @@
 const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-section]'));
 const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]'));
 const header = document.querySelector<HTMLElement>('[data-header]');
-const progress = document.querySelector<HTMLElement>('[data-progress]');
-const progressRail = progress?.closest<HTMLElement>('.progress-rail');
 const menuButton = document.querySelector<HTMLButtonElement>('[data-menu-button]');
 const mobileMenu = document.querySelector<HTMLElement>('[data-mobile-menu]');
 const mobileLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-mobile-link]'));
-
-let progressHideTimeout: number | undefined;
 
 function setActiveSection(id: string) {
 	navLinks.forEach((link) => {
@@ -30,17 +26,34 @@ sections.forEach((section) => sectionObserver.observe(section));
 
 function updateScrollState() {
 	header?.classList.toggle('scrolled', window.scrollY > 20);
-	const max = document.documentElement.scrollHeight - window.innerHeight;
-	const value = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
-	progress?.style.setProperty('--progress', `${value}%`);
 }
+
+// Direction-aware: scrolling down hides the bar, any scroll up brings it straight back.
+let lastScrollY = window.scrollY;
+let travel = 0;
+
+function updateHeaderVisibility() {
+	if (!header) return;
+	const y = window.scrollY;
+	const delta = y - lastScrollY;
+	lastScrollY = y;
+	const menuOpen = menuButton?.dataset.open === 'true';
+	if (y < 80 || menuOpen || header.matches(':focus-within')) {
+		travel = 0;
+		header.classList.remove('is-hidden');
+		return;
+	}
+	if (delta === 0) return;
+	// reset the running total whenever the direction changes
+	travel = Math.sign(delta) === Math.sign(travel) ? travel + delta : delta;
+	if (travel > 10) header.classList.add('is-hidden');
+	else if (travel < -4) header.classList.remove('is-hidden');
+}
+header?.addEventListener('focusin', () => header?.classList.remove('is-hidden'));
 
 function handleScroll() {
 	updateScrollState();
-	if (!progressRail) return;
-	progressRail.classList.remove('is-idle');
-	if (progressHideTimeout !== undefined) window.clearTimeout(progressHideTimeout);
-	progressHideTimeout = window.setTimeout(() => progressRail.classList.add('is-idle'), 1000);
+	updateHeaderVisibility();
 }
 handleScroll();
 window.addEventListener('scroll', handleScroll, { passive: true });
@@ -71,44 +84,6 @@ window.addEventListener('keydown', (event) => {
 	}
 });
 
-function bindGalleryDialogs(buttonSelector: string, dialogSelector: string) {
-	const focusTargets = new WeakMap<HTMLDialogElement, HTMLButtonElement>();
-	const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>(buttonSelector));
-	const dialogs = Array.from(document.querySelectorAll<HTMLDialogElement>(dialogSelector));
-
-	function openDialog(button: HTMLButtonElement) {
-		const dialogId = button.getAttribute('aria-controls');
-		const dialog = dialogId ? document.getElementById(dialogId) : null;
-		if (!(dialog instanceof HTMLDialogElement) || dialog.open) return;
-
-		focusTargets.set(dialog, button);
-		button.setAttribute('aria-expanded', 'true');
-		if (typeof dialog.showModal === 'function') dialog.showModal();
-		else dialog.setAttribute('open', '');
-		dialog.querySelector<HTMLElement>('[data-gallery-close]')?.focus();
-	}
-
-	buttons.forEach((button) => button.addEventListener('click', () => openDialog(button)));
-	dialogs.forEach((dialog) => {
-		dialog.addEventListener('click', (event) => {
-			if (event.target === dialog) dialog.close();
-		});
-		dialog.addEventListener('cancel', (event) => {
-			event.preventDefault();
-			dialog.close();
-		});
-		dialog.addEventListener('close', () => {
-			const button = focusTargets.get(dialog);
-			button?.setAttribute('aria-expanded', 'false');
-			button?.focus();
-			focusTargets.delete(dialog);
-		});
-	});
-}
-
-bindGalleryDialogs('[data-experience-button]', '[data-experience-dialog]');
-bindGalleryDialogs('[data-project-button]', '[data-project-dialog]');
-
 const revealObserver = new IntersectionObserver(
 	(entries, observer) => {
 		entries.forEach((entry) => {
@@ -120,3 +95,26 @@ const revealObserver = new IntersectionObserver(
 	{ rootMargin: '0px 0px -8%', threshold: 0.08 },
 );
 document.querySelectorAll<HTMLElement>('[data-reveal]').forEach((element) => revealObserver.observe(element));
+
+// Tool tooltips: hover and focus show them on desktop, a click or tap toggles them (for touch screens).
+const techButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-tech]'));
+function closeTechTips(except?: HTMLButtonElement) {
+	techButtons.forEach((button) => {
+		if (button === except) return;
+		button.classList.remove('is-open');
+		button.setAttribute('aria-expanded', 'false');
+	});
+}
+techButtons.forEach((button) => {
+	button.addEventListener('click', (event) => {
+		event.stopPropagation();
+		const open = !button.classList.contains('is-open');
+		closeTechTips(button);
+		button.classList.toggle('is-open', open);
+		button.setAttribute('aria-expanded', String(open));
+	});
+});
+document.addEventListener('click', () => closeTechTips());
+window.addEventListener('keydown', (event) => {
+	if (event.key === 'Escape') closeTechTips();
+});

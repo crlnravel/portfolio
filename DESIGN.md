@@ -1,209 +1,213 @@
 ---
 name: "Carleano Ravelza Wongso Portfolio"
-description: "A calm, tactile field guide to reliable software and the work behind it."
+description: "A warm, hand-drawn portfolio on a cream field: outlined paper cards, ink borders, and an earthy sage, peach and tan palette."
 colors:
-  primary: "#44624a"
-  neutral-bg: "#f1ebe1"
-  surface: "#ffffff"
-  muted-ink: "#44624a"
-  accent: "#8ba888"
-  accent-soft: "#c0cfb2"
+  primary: "#2b2417"
+  neutral-bg: "#fefae0"
+  surface: "#fffdf6"
+  muted-ink: "#5c5445"
+  sage: "#ccd5ae"
+  leaf: "#e9edc9"
+  peach: "#faedcd"
+  tan: "#d4a373"
 typography:
   display:
-    fontFamily: '"Archivo", "Avenir Next", sans-serif'
-    fontSize: "clamp(54px, 7vw, 96px)"
-    fontWeight: 560
-    lineHeight: "0.94"
-    letterSpacing: "-0.03em"
-  headline:
-    fontFamily: '"Archivo", "Avenir Next", sans-serif'
-    fontSize: "clamp(40px, 4.8vw, 68px)"
-    fontWeight: 550
-    lineHeight: "0.98"
-    letterSpacing: "-0.025em"
-  title:
-    fontFamily: '"Archivo", "Avenir Next", sans-serif'
-    fontSize: "clamp(22px, 2.4vw, 33px)"
-    fontWeight: 550
+    fontFamily: '"Hanken Grotesk", "Avenir Next", sans-serif'
+    fontSize: "clamp(44px, 7.4vw, 96px)"
+    fontWeight: 500
     lineHeight: "1"
-    letterSpacing: "-0.025em"
+    letterSpacing: "-0.055em"
+  headline:
+    fontFamily: '"Hanken Grotesk", "Avenir Next", sans-serif'
+    fontSize: "clamp(36px, 4.6vw, 58px)"
+    fontWeight: 500
+    lineHeight: "1.04"
+    letterSpacing: "-0.045em"
+  title:
+    fontFamily: '"Hanken Grotesk", "Avenir Next", sans-serif'
+    fontSize: "clamp(28px, 3vw, 40px)"
+    fontWeight: 500
+    lineHeight: "1.02"
+    letterSpacing: "-0.045em"
   body:
-    fontFamily: '"Source Sans 3", "Segoe UI", sans-serif'
-    fontSize: "16px"
+    fontFamily: '"Hanken Grotesk", "Avenir Next", sans-serif'
+    fontSize: "17px"
     fontWeight: 400
     lineHeight: "1.6"
-  label:
-    fontFamily: '"IBM Plex Mono", "SFMono-Regular", monospace'
-    fontSize: "11px"
-    fontWeight: 400
-    lineHeight: "1.4"
-    letterSpacing: "0.045em"
 rounded:
-  pill: "999px"
+  control: "12px"
+  card: "24px"
+  panel: "32px"
+  nav: "20px"
   circle: "50%"
-  media: "2px"
 spacing:
   page-gutter: "20px"
   control: "48px"
-  section: "clamp(88px, 9vw, 144px)"
+  section: "clamp(72px, 8vw, 120px)"
   nav: "76px"
-  row: "112px"
 components:
   button-primary:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.surface}"
-    rounded: "{rounded.pill}"
-    padding: "0 19px"
+    rounded: "{rounded.control}"
+    padding: "0 22px"
     height: "48px"
   button-secondary:
-    backgroundColor: "transparent"
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.primary}"
-    rounded: "{rounded.pill}"
-    padding: "0 19px"
+    rounded: "{rounded.control}"
+    padding: "0 22px"
     height: "48px"
   navigation:
-    backgroundColor: "{colors.neutral-bg}"
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.primary}"
+    rounded: "{rounded.nav}"
     height: "{spacing.nav}"
-  experience-row:
-    backgroundColor: "transparent"
+  card:
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.primary}"
-    typography: "{typography.title}"
-    height: "{spacing.row}"
-  project-tab:
-    backgroundColor: "transparent"
-    textColor: "{colors.muted-ink}"
-    typography: "{typography.title}"
-    height: "92px"
+    rounded: "{rounded.card}"
 ---
 
 # Design System: Carleano Ravelza Wongso Portfolio
 
 ## Overview
 
-**Creative North Star: "The Systems Field Guide"**
+**Creative North Star: "The Outlined Sketchbook"**
 
-This visual system treats the portfolio as a field guide to work that has shipped. It is calm and precise enough for a technical reader to scan, but warm enough to keep the person behind the systems visible. The warm ivory canvas, deep green ink, oversized sans-serif headlines, and compact mono labels make the interface feel like a carefully annotated record rather than a generic startup landing page.
-
-The composition stays spacious and editorial while the controls remain tactile. Hairline rules divide the long-form story, a dark project band gives the work a distinct chapter, and small translations, shadows, and expanding rows make interaction feel present without becoming decorative. Future screens should preserve this balance: confident structure, human copy, and evidence-first emphasis.
+The visual system is modeled on the Meeko Framer portfolio template, recolored with an earthy palette. A cream canvas holds paper-white, ink-outlined cards with generous radii, and a floating pill navigation bar stays above the content. Headlines are large, medium-weight, and tightly tracked. Sage, light green, peach, and tan appear as small accents: chips, nodes, hover fills, and shapes. The tone is friendly and confident while the work stays the focus.
 
 **Key Characteristics:**
 
-- Warm ivory field with deep green ink and a restrained sage accent range.
-- Oversized Archivo display type paired with Source Sans 3 body copy and IBM Plex Mono metadata.
-- Twelve-column desktop compositions, thin section rules, and generous vertical breathing room.
-- Pill-shaped actions with small lift and arrow motion; circular controls for compact toggles.
-- A dark project chapter and restrained multiply-tinted imagery that let proof carry the visual weight.
+- Cream field, paper-white outlined cards, warm dark-brown ink, and four earthy accents.
+- One typeface, Hanken Grotesk, set medium-weight with negative tracking for headings.
+- Centered hero and centered section titles over open, outlined content blocks.
+- Buttons and cards with a hand-drawn ink outline and a thicker drawn bottom edge that flattens on hover.
+- Stacking project cards, a snaking experience timeline, a light handwritten layer (Caveat notes and highlighted words), floating shapes, and hand-drawn borders everywhere.
+- No eyebrow labels. Section titles, card titles, and metadata carry the hierarchy without numbered or uppercase kickers.
 
 ## Colors
 
-The palette uses five deliberate colors, with tonal contrast and one dark structural plane instead of a collection of unrelated hues.
+The palette is `#ccd5ae #e9edc9 #fefae0 #faedcd #d4a373`, plus a warm ink and a paper white for text and cards.
 
-### Primary
+- **Ink (#2b2417):** Text, borders, primary buttons.
+- **Cream (#fefae0):** Page canvas, active nav state, mobile menu.
+- **Paper (#fffdf6):** Navigation, cards, and the secondary button.
+- **Muted ink (#5c5445):** Supporting copy and dates.
+- **Sage (#ccd5ae), light green (#e9edc9), peach (#faedcd), tan (#d4a373):** Chips, timeline nodes, the hero shapes, hover fills, and image frames. Assign them in rotation across repeated items.
 
-- **Deep green ink (#44624a):** The main text, primary action, dark project surface, and strongest structural line.
-
-### Neutral
-
-- **Warm ivory (#f1ebe1):** The default page canvas and translucent sticky-header base; it keeps the long scroll light and continuous.
-- **White (#ffffff):** High-contrast content on dark sections and the clean contact surface.
-- **Pale sage (#c0cfb2):** Soft interaction tints and quiet secondary surfaces.
-- **Sage green (#8ba888):** Rules, active accents, progress fill, and multiply overlays; use it as a signal rather than a second dominant voice.
-
-**The Five-Color Rule.** Keep new color decisions inside the approved deep green, sage, pale sage, ivory, and white palette unless a future product decision explicitly changes the visual world.
+**The Palette Rule.** Accents come only from the four colors above, used on outlined shapes rather than as large backgrounds. CSS tokens are `--sage`, `--leaf`, `--peach`, `--tan`, `--cream`, `--ink`, `--paper`.
 
 ## Typography
 
-**Display Font:** Archivo (with Avenir Next and sans-serif fallbacks)  
-**Body Font:** Source Sans 3 (with Segoe UI and sans-serif fallbacks)  
-**Label/Mono Font:** IBM Plex Mono (with SFMono-Regular and monospace fallbacks)
-
-**Character:** Archivo supplies a wide, assertive voice for headlines without becoming theatrical. Source Sans 3 keeps paragraphs approachable, while IBM Plex Mono turns section numbers, dates, and metadata into a quiet engineering annotation layer.
+**Font:** Hanken Grotesk for display, body, and metadata; Caveat only for handwritten accents. Heading weights stay at 500 with tracking between -0.045em and -0.055em.
 
 ### Hierarchy
 
-- **Display** (560, `clamp(54px, 7vw, 96px)`, `0.94` line-height): Hero statement and résumé masthead; the largest proof of confidence.
-- **Headline** (550, `clamp(40px, 4.8vw, 68px)`, `0.98` line-height): Section titles and major statements.
-- **Title** (550, `clamp(22px, 2.4vw, 33px)`, `1` line-height): Experience rows and project navigation names.
-- **Body** (400, `16px`, `1.6` line-height): Explanatory copy, with longer text constrained to readable measure.
-- **Label** (400, `11px`, `0.045em` tracking): Eyebrows, metadata, dates, and technical annotations; use compact mono rather than heavy all-caps display treatment.
+- **Display** (500, `clamp(44px, 7.4vw, 96px)`): Hero statement and contact title.
+- **Headline** (500, `clamp(36px, 4.6vw, 58px)`): Section titles, centered.
+- **Title** (500, `clamp(28px, 3vw, 40px)`): Timeline company names and project titles.
+- **Body** (400, `17px`, `1.6`): Explanatory copy at a readable measure.
+- **Meta** (400, `15px`): Dates, organizations, and supporting lines in muted ink.
 
-**The Headline-First Rule.** Let one oversized statement establish the section before supporting copy explains it; do not flatten the hierarchy into equal-sized cards or labels.
+**The No-Eyebrow Rule.** Do not add small kicker labels above headings, such as numbered section names, uppercase captions, or "01 / ROLE" markers.
 
 ## Layout
 
-The desktop shell is a centered container capped at 1280px with a 20px page gutter. The hero uses a twelve-column grid with the statement spanning eight columns and actions occupying the remaining four. About and recognition use asymmetric image/copy or lead/list splits; experience uses a 5/7 heading split; the project stage uses a 4/8 index-to-panel split. Section rhythm is generous, with vertical padding ranging from 88px to 144px and hairline rules marking chapter changes.
+The shell is centered at 1200px with a 20px gutter. The navigation is a bordered white bar inset 20px from the top and sticky. The hero is centered. About is a single white panel with a portrait and copy. Experience is a two-column grid of cards, projects are a three-column bento gallery, achievements are one outlined list, and contact is one large white panel. Section padding runs from 72px to 120px.
 
-At 1100px the shell and grid tighten; at 820px the primary navigation gives way to the circular mobile menu and multi-column compositions collapse into readable stacks. At 600px the page gutter narrows to 14px and controls wrap naturally. The résumé keeps its own 1080px measure, collapses to one column below 700px, and preserves an A4 print layout.
-
-**The Chapter Rule.** Use spacing and rules to separate narrative chapters; do not turn every content block into a floating card.
+At 820px the navigation collapses to a menu button and the gallery drops to two columns. At 600px the gutter narrows to 14px and the experience and project grids become single columns. The résumé keeps its own layout in `src/styles/resume.css`.
 
 ## Elevation & Depth
 
-Depth is mostly structural: the pale field, sage surface, deep project band, image overlays, and thin rules establish planes before shadows do. The selected component philosophy adds a tactile lift to actions: buttons translate upward on hover with a small contact shadow, while project panels and images remain flat at rest. The result should feel physical at the point of interaction but quiet everywhere else.
+Depth comes from the hand-drawn outlines, not shadows.
 
-### Shadow Vocabulary
-
-- **Contact shadow:** A one-pixel shadow under resting buttons keeps the pill grounded without making it look elevated.
-- **Hover lift:** A soft 8px by 20px shadow appears with a 2px upward translation on interactive buttons only.
-- **No ambient card shadow:** Containers, project panels, and section bands rely on tone and rules instead of persistent blur.
-
-**The Tactile-Only Rule.** Use elevation as feedback for an action or state, never as decoration on passive content.
+- **Drawn bottom edge:** Buttons and link pills have a thicker drawn bottom edge that thins on hover while the control moves down 2px.
+- **Card stacking:** Project cards sit above each other with a faint soft shadow only where they overlap.
+- **No ambient shadows:** Passive content has no blur shadow.
 
 ## Shapes
 
-Actions and compact controls use fully rounded pills (999px), while menu and expand controls use perfect circles (50%). Project imagery clips to a nearly square 2px radius. Content sections are otherwise open rectangles with no card shells; thin borders and horizontal rules do the framing. Focus rings remain visible and offset so the rounded silhouettes do not erase keyboard state.
+Controls use 12px radii, navigation 20px, cards 24–28px, and large panels 32px. Timeline nodes and icon badges are perfect circles; there are no circled arrows. Technology logos sit in 18px-radius white tiles with an ink border.
 
 ## Components
 
 ### Buttons
 
-- **Shape:** Fully rounded pill (999px), minimum 48px height, with horizontal padding around 19px.
-- **Primary:** Deep green fill with white text; use for the main work/contact action and the header CTA.
-- **Secondary:** Transparent ivory field with a deep green border and text; use for the résumé and lower-priority paths.
-- **Hover / Focus:** Lift 2px, add the soft hover shadow, darken toward the ink color, and keep a 3px visible focus outline with 4px offset. Arrow icons move 3px horizontally on hover.
+Buttons carry text only, with no arrow icons (link buttons may carry a brand icon such as GitHub).
+
+- **Primary:** Ink fill, paper text, drawn ink border. Hover nudges it down 2px.
+- **Secondary:** White fill with ink text. Hover fills yellow.
+- **Focus:** A 3px ink outline with a 4px offset.
 
 ### Navigation
 
-- **Style:** Sticky 76px header with a translucent linden background and 16px backdrop blur; wordmark left, centered anchor links, and a pill CTA right.
-- **Active state:** Deep olive text plus a one-pixel underline that grows from the left.
-- **Mobile treatment:** Replace the link cluster with a 46px circular menu button and a full-width clipped menu panel; preserve the same mono numbering and linden/olive contrast.
+A white, ink-outlined 76px bar with the wordmark rendered in ink on the left, centered links, and a primary CTA on the right. The active or hovered link gets a gentle hand-drawn underline (a nearly straight, slightly uneven line) that draws itself left to right (no filled pill). Below 820px it becomes a 44px menu button that opens a full-screen cream panel.
 
-### Experience Rows
+### Experience Timeline
 
-- **Structure:** Open rows with a top rule and bottom dividers, a minimum 112px rhythm, and a five-column desktop grid for index, company, role, date, and expand control.
-- **Interaction:** Hover tint and a 4px role nudge provide feedback; the 44px circular plus control rotates 45 degrees while the detail row expands.
-- **Content:** Keep the employer and role distinct so scanning remains possible before the longer detail is opened.
+A snaking line: a hand-drawn S-curve connects one round node to the next, swinging between the left and right of the page centre. Entries alternate sides (first on the left, second on the right, and so on) with the text beside its node and the date in Caveat on the opposite side of the node. Everything is visible without a click, ordered most recent first by end date (ongoing roles first, newest start date first among them). Below 820px it becomes one column with a straight hand-drawn line on the left edge and the date above each entry. There are no experience dialogs.
 
-### Project Stage
+### Project Stack
 
-- **Structure:** A dark olive chapter with a left project index and a right panel; tab rows are 92px tall and active state is carried by color and the arrow mark.
-- **Panel:** Use a 16:9 image area with a nearly square clip, followed by a two-column copy/facts split. Keep facts in mono labels and short values.
-- **State:** Switching tabs reveals one panel at a time and preserves the visitor's selected project locally.
+Large paper-white cards that pin to the top as you scroll, so each new project slides over the previous one and earlier cards peek out above (12px offset each). Each card has two columns, both top-aligned: on the left the title, two type tags, then three titled blocks; on the right a 16:9 image frame with the optional link buttons (website, GitHub, Hugging Face) underneath it. The image's top edge lines up with the cap height of the title. On phones the order is image, text, tech stack, then links.
 
-### Image Treatment
+1. **Description:** one or two sentences on what the project is.
+2. **Contribution:** one or two sentences that start "I worked as <role>. My job was to…". The role is no longer shown on its own line.
+3. **Tools / Tech Stack:** logo tiles only. Each tile is a button: hover, keyboard focus, or a click/tap (for touch screens) opens a small tooltip with the tool's name under the tile, in normal Hanken Grotesk 12px text inside a thin hand-drawn outline. A click outside or Escape closes it. Logos missing from the pack (Uptime Kuma, Resend, Chakra UI) are small SVGs from Simple Icons stored in `public/logos/` and shown with an `<img>`. Only tools with no logo anywhere (YOLO11, ONNX) get a text tile with a short name.
 
-- **Portrait:** Grayscale and slightly contrasty at rest, with an olive multiply veil that clears on hover.
-- **Project imagery:** Use the same tonal overlay logic so images sit inside the field guide rather than becoming unrelated full-color posters.
+The block titles ("Description", "Contribution", "Tools / Tech Stack") are small (19px) Caveat labels set above their content. This is the one deliberate exception to the No-Eyebrow Rule.
+
+The stack only sticks on screens at least 821px wide and 800px tall, and all cards are forced to the same height so a taller card never pokes out under a shorter one; otherwise cards flow normally. There are no project dialogs.
+
+### Floating Shapes
+
+Decorative SVG shapes with a hand-drawn outline and no text, used sparingly: three around the hero headline (a star above the left end of line one, a crescent moon above the right end, a small sparkle to the right) and one each on the About panel's top-right corner (moon), beside the "My Experience" title (sparkle) and on the contact panel's top-right corner (star). They bob slowly and hide below 1100px. Do not add more than one or two per section, and only in free space next to a heading or on a panel corner, never over text.
+
+### Handwritten Layer
+
+A small set of hand-drawn accents sits on top of the clean grid. Use Caveat for all of them and keep them few:
+
+- **Inline link:** "Just HMU!" in the About text is a link to the contact section, marked with the same gentle hand-drawn underline as the nav (always visible, thicker on hover) instead of bold.
+- **Arrow note:** "say hello!" beside the contact button. It sits in the normal flow next to what it points at and writes on from left to right when scrolled into view.
+
+Rules: every handwritten element is decorative and `aria-hidden`; anchor it to what it refers to instead of the page edges; the hero shapes hide below 1100px; the contact arrow hides below 600px; all motion stops under reduced motion. Tag text must come from the site's own content.
+
+### Hand-Drawn Borders
+
+Every outline on the site is drawn, not CSS. The element's real border is made transparent and a `::before` pseudo-element draws a 1.5–2px ink line through an SVG displacement filter defined in `Layout.astro`. Large surfaces (panels, cards, visuals) use `#rough`; small controls (buttons, nav, chips, tags, timeline nodes, icon badges, social buttons, logo tiles) use `#rough-sm` so the line stays on the edge. Dividers use the same trick on an `::after`. Buttons, link pills and tags get a thicker drawn bottom edge in place of an offset shadow; cards thicken their bottom edge on hover.
+
+Rules: never put `overflow: hidden` on a drawn-border element, because it clips the wobble (round the inner image with `border-radius: inherit` instead); keep keyboard focus outlines crisp; the résumé and print styles keep plain borders.
 
 ### Technology Marquee
 
-- **Style:** A low-key horizontal logo rail with a soft edge mask, compact mono heading, and a slow 34-second linear loop.
-- **Role:** Supporting evidence of tools used; it should never compete with the project stories or hero statement.
+The full set of logos loops slowly right to left in white outlined tiles (two identical sets, the second `aria-hidden`), with faded edges. It pauses on hover. The window has 24px of padding so the hover lift and tilt are never clipped. Under reduced motion it becomes a static wrapped row.
 
 ## Do's and Don'ts
 
 ### Do:
 
-- **Do** keep the pale linden, sage, deep olive, and accent-line roles coherent across new surfaces.
-- **Do** give each section one clear typographic lead and let supporting copy remain readable and human.
-- **Do** use thin rules, open layouts, and dark chapter bands to organize long-form evidence.
-- **Do** make actions feel tactile through pill geometry, clear focus, and small purposeful motion.
-- **Do** preserve the warm, technically literate voice of a field guide to shipped work.
+- **Do** keep every container outlined in ink with a generous radius, drawn with the shared hand-drawn border system.
+- **Do** rotate the four accent colors across repeated items.
+- **Do** keep headings medium-weight and tightly tracked.
+- **Do** preserve visible focus, and reduced-motion behavior.
+- **Do** keep handwritten accents few, decorative (`aria-hidden`), and anchored to what they refer to.
 
 ### Don't:
 
-- **Don't** introduce generic startup SaaS tropes such as glossy gradient hero treatments, glass cards, or dashboard-like UI chrome.
-- **Don't** add unrelated hues or persistent shadows that compete with the single-family palette and tonal depth.
-- **Don't** turn every experience, project, or achievement into a rounded card grid; the incumbent system is defined by open rows and rules.
-- **Don't** let the technology marquee, decorative motion, or imagery overpower the evidence and the person behind it.
+- **Don't** add eyebrow or kicker labels, crisp offset shadows, or straight CSS borders on new components.
+- **Don't** introduce gradients, glass effects, or blurred ambient shadows.
+- **Don't** add colors outside the ink, cream, paper, and four-accent palette.
+- **Don't** let decoration compete with the project evidence.
+
+## Navigation Behavior
+
+The floating nav bar is sticky. It slides up out of view when the visitor scrolls down and comes straight back on any upward scroll (a few pixels is enough; direction changes reset the running total). It stays visible near the top of the page, while the mobile menu is open, and while it holds keyboard focus. When editing CSS, make sure the `.site-header` rule keeps `position: sticky`: a stray selector fragment in front of it once broke it silently.
+
+## Section Titles
+
+Two section titles pair plain words with one handwritten word set in Caveat at 1.28em with a slight tilt: "My *Experience*" and "Creating Awesome *Projects*". Use the same `hand-word` treatment for the emphasized word in any new headline instead of a highlighter or underline.
+
+## Images
+
+All raster images are WebP (converted with `cwebp`, quality 85–90). The hero photo is `/ravelfoto.webp` (square, shown as a circle) and the About portrait is `/ravelfoto-large.webp`, a 1080×1350 (4:5) cut-out with hand-drawn doodles that exactly fills the 4:5 portrait frame. Project screenshots live in `public/projects/*.webp`. When adding a JPEG, rotate it upright first if it has an EXIF orientation, then convert.
