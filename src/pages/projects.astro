@@ -1,0 +1,111 @@
+---
+import ProjectTech from '../components/ProjectTech.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import Layout from '../layouts/Layout.astro';
+import { actions, allTools, projects, projectTypes, toolKey } from '../lib/projects';
+
+const usedTypes = projectTypes.filter((type) => projects.some((project) => project.types.includes(type)));
+---
+
+<Layout
+	title="All Projects — Carleano Ravelza Wongso"
+	description="Browse everything Carleano Ravelza Wongso has built, and filter by project type or by the tools used."
+	canonicalPath="/projects"
+>
+	<a class="skip-link" href="#main">Skip to main content</a>
+	<SiteHeader current="projects" />
+
+	<main id="main" class="finder shell">
+		<header class="finder-head">
+			<svg class="shape shape-star finder-shape" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l5.9 12.2 13.4 1.9-9.7 9.4 2.3 13.3L24 34.5 12.1 40.8l2.3-13.3-9.7-9.4 13.4-1.9Z" /></svg>
+			<h1 class="section-title">Browse All <em class="hand-word">Projects</em></h1>
+			<p class="finder-lead">Looking for something specific? Search, or filter by the type of project and the tools I used.</p>
+		</header>
+
+		<form class="finder-controls" role="search" aria-label="Filter projects" data-finder>
+			<label class="finder-search">
+				<span class="sr-only">Search projects</span>
+				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>
+				<input type="search" name="q" placeholder="Search by name, keyword, or tool" autocomplete="off" data-finder-search />
+			</label>
+
+			<div class="finder-group">
+				<p class="finder-label" id="finder-type-label">Type</p>
+				<div class="finder-chips" role="group" aria-labelledby="finder-type-label">
+					<button class="chip" type="button" aria-pressed="true" data-type="all">All</button>
+					{usedTypes.map((type) => (
+						<button class="chip" type="button" aria-pressed="false" data-type={type}>{type}</button>
+					))}
+				</div>
+			</div>
+
+			<div class="finder-group">
+				<p class="finder-label" id="finder-tool-label">Tools <span>(pick any, projects must use all of them)</span></p>
+				<ProjectTech tools={allTools} filterable labelledby="finder-tool-label" />
+			</div>
+
+			<div class="finder-status">
+				<p class="finder-count" aria-live="polite" data-finder-count>{projects.length} projects</p>
+				<button class="finder-clear" type="button" data-finder-clear hidden>Clear filters</button>
+			</div>
+		</form>
+
+		<div class="finder-grid">
+			{projects.map((project) => (
+				<article
+					class="finder-card"
+					data-types={project.types.join('|')}
+					data-tools={project.tech.map((tool) => toolKey(tool)).join('|')}
+					data-text={[project.name, project.platform, project.description, project.contribution, ...project.types, ...project.tech.map((tool) => tool.name)].join(' ').toLowerCase()}
+				>
+					<div class="project-card-visual">
+						<img
+							class:list={['project-card-image', { 'project-card-image--contain': project.imageFit === 'contain' }]}
+							src={project.image}
+							alt=""
+							aria-hidden="true"
+							width="1600"
+							height="900"
+							loading="lazy"
+						/>
+					</div>
+					<h2 class="finder-card-title">{project.name}</h2>
+					<ul class="project-card-tags" aria-label="Project type">
+						{project.types.map((type) => <li>{type}</li>)}
+					</ul>
+					<section class="project-block">
+						<h3 class="project-label">Description</h3>
+						<p>{project.description}</p>
+					</section>
+					<section class="project-block">
+						<h3 class="project-label">Contribution</h3>
+						<p>{project.contribution}</p>
+					</section>
+					<section class="project-block">
+						<h3 class="project-label">Tools / Tech Stack</h3>
+						<ProjectTech tools={project.tech} />
+					</section>
+					{actions(project).length > 0 && (
+						<div class="project-card-links">
+							{actions(project).map((action) => (
+								<a class="button" href={action.href} target="_blank" rel="noreferrer">
+									<svg class="project-link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d={action.icon} /></svg>
+									{action.label}
+								</a>
+							))}
+						</div>
+					)}
+				</article>
+			))}
+		</div>
+
+		<p class="finder-empty" data-finder-empty hidden>
+			<span class="hand-note-text">Nothing matches that combination.</span>
+			Try fewer tools, or clear the filters.
+		</p>
+	</main>
+
+	<footer class="footer"><div class="shell footer-inner"><span>© 2026 Carleano Ravelza Wongso</span></div></footer>
+	<script src="../scripts/portfolio.ts"></script>
+	<script src="../scripts/projects.ts"></script>
+</Layout>

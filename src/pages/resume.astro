@@ -1,0 +1,34 @@
+---
+import SiteHeader from '../components/SiteHeader.astro';
+import Layout from '../layouts/Layout.astro';
+
+const pdf = '/Resume_CarleanoRavelzaWongso.pdf';
+---
+
+<Layout
+	title="Resume — Carleano Ravelza Wongso"
+	description="The résumé of Carleano Ravelza Wongso, product manager and software engineer."
+	canonicalPath="/resume"
+>
+	<a class="skip-link" href="#main">Skip to main content</a>
+	<SiteHeader current="resume" />
+
+	<main id="main" class="resume-page shell">
+		<header class="finder-head">
+			<h1 class="section-title">My <em class="hand-word">Resume</em></h1>
+			<div class="resume-actions">
+				<a class="button button-primary" href={pdf} download="Carleano-Ravelza-Wongso-CV.pdf">Download CV</a>
+				<a class="button" href={pdf} target="_blank" rel="noreferrer">Open PDF</a>
+			</div>
+		</header>
+
+		<div class="resume-frame">
+			<object data={`${pdf}#view=FitH`} type="application/pdf" aria-label="Résumé PDF">
+				<p>Your browser can't preview PDFs here. <a class="inline-link" href={pdf}>Open the résumé</a> instead.</p>
+			</object>
+		</div>
+	</main>
+
+	<footer class="footer"><div class="shell footer-inner"><span>© 2026 Carleano Ravelza Wongso</span></div></footer>
+	<script src="../scripts/portfolio.ts"></script>
+</Layout>

@@ -1,4 +1,11 @@
 ---
+// `current` is "home" on the one-page site; on /projects and /resume the section links must point back to "/".
+interface Props {
+	current?: 'home' | 'projects' | 'resume';
+}
+
+const { current = 'home' } = Astro.props;
+const base = current === 'home' ? '' : '/';
 const sections = [
 	{ id: 'home', label: 'Home' },
 	{ id: 'about', label: 'About' },
@@ -11,17 +18,22 @@ const sections = [
 
 <header class="site-header" data-header>
 	<div class="shell nav">
-		<a class="wordmark" href="#home" aria-label="Carleano home">
+		<a class="wordmark" href={`${base}#home`} aria-label="Carleano home">
 			<img src="/logo.svg" alt="Carleano" />
 		</a>
 		<nav class="nav-links" aria-label="Primary navigation">
 			{sections.map((item) => (
-				<a class="nav-link" href={`#${item.id}`} data-nav-link={item.id}>
+				<a
+					class:list={['nav-link', { active: current === 'projects' && item.id === 'work' }]}
+					href={current === 'projects' && item.id === 'work' ? '/projects' : `${base}#${item.id}`}
+					aria-current={current === 'projects' && item.id === 'work' ? 'page' : undefined}
+					data-nav-link={item.id}
+				>
 					<span>{item.label}</span>
 				</a>
 			))}
 		</nav>
-		<a class="button button-primary nav-cta" href="#contact">
+		<a class="button button-primary nav-cta" href={`${base}#contact`}>
 			Let's talk
 		</a>
 		<button
@@ -41,7 +53,7 @@ const sections = [
 <nav id="mobile-navigation" class="mobile-menu" aria-label="Mobile navigation" aria-hidden="true" inert data-mobile-menu>
 	<div class="mobile-links">
 		{sections.map((item, index) => (
-			<a href={`#${item.id}`} data-mobile-link>
+			<a href={current === 'projects' && item.id === 'work' ? '/projects' : `${base}#${item.id}`} data-mobile-link>
 				<span>{item.label}</span>
 				<small class="mono">0{index + 1}</small>
 			</a>

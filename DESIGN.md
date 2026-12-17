@@ -146,7 +146,7 @@ A white, ink-outlined 76px bar with the wordmark rendered in ink on the left, ce
 
 ### Experience Timeline
 
-A snaking line: a hand-drawn S-curve connects one round node to the next, swinging between the left and right of the page centre. Entries alternate sides (first on the left, second on the right, and so on) with the text beside its node and the date in Caveat on the opposite side of the node. Everything is visible without a click, ordered most recent first by end date (ongoing roles first, newest start date first among them). Below 820px it becomes one column with a straight hand-drawn line on the left edge and the date above each entry. There are no experience dialogs.
+A snaking line: a hand-drawn S-curve connects one round node to the next, swinging between the left and right of the page centre. Entries alternate sides (first on the left, second on the right, and so on) with the text beside its node and the date in Caveat on the opposite side of the node. Everything is visible without a click, ordered from the strongest to the lightest experience (a judgement call, edited in `Experience.astro`). Below 820px it becomes one column with a straight hand-drawn line on the left edge and the date above each entry. There are no experience dialogs.
 
 ### Project Stack
 
@@ -159,6 +159,20 @@ Large paper-white cards that pin to the top as you scroll, so each new project s
 The block titles ("Description", "Contribution", "Tools / Tech Stack") are small (19px) Caveat labels set above their content. This is the one deliberate exception to the No-Eyebrow Rule.
 
 The stack only sticks on screens at least 821px wide and 800px tall, and all cards are forced to the same height so a taller card never pokes out under a shorter one; otherwise cards flow normally. There are no project dialogs.
+
+### Projects Page (`/projects`)
+
+A separate page for finding a specific kind of project. All projects are rendered in the HTML and a small script (`src/scripts/projects.ts`) shows or hides them, so the page still reads without JavaScript. The data lives in `src/lib/projects.ts` and is shared with the home page.
+
+- **Controls panel** (one hand-drawn card): a search box (matches name, description, contribution, types and tool names), type chips (All, Web, Mobile, AI & ML, Research, DevOps, Open source; one at a time), and a row of tool logo tiles you can toggle (a project must use every selected tool; tools that share a logo, such as OpenAI and GPT-4, count as one).
+- **Status line:** "N of M projects" and a "Clear filters" link when anything is active, plus a friendly empty state.
+- **Shareable:** the filters are mirrored into the URL (`?type=Web&tools=go,postgresql&q=qr`).
+- **Cards:** a two-column grid (one column below 980px) of compact cards with the same Description / Contribution / Tools blocks as the home cards, but without stacking. Each project has a list of `types` in the data file (a draft; edit it there).
+- **Header:** the nav is shared; on this page section links point back to `/#section` and "Projects" is marked as the current page. The home page links here with a "Browse all projects" button under the stack.
+
+### Resume Page (`/resume`)
+
+`carlravel.tech/resume` shows the PDF (`public/Resume_CarleanoRavelzaWongso.pdf`, built by `pnpm build:cv`) inline in a hand-drawn frame under a "My *Resume*" title, with Download CV and Open PDF buttons for browsers that can't preview PDFs. The old direct PDF URL still works. The "Download CV" buttons on the home page (hero and contact) link to `/resume`, where the Download CV button saves the file.
 
 ### Floating Shapes
 

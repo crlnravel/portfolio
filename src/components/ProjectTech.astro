@@ -1,0 +1,40 @@
+---
+import spriteUrl from '@dev.icons/core/sprite?url';
+import { toolKey, type Tool } from '../lib/projects';
+
+interface Props {
+	tools: Tool[];
+	/** Render as toggle buttons (the filter row on /projects) instead of tooltip tiles. */
+	filterable?: boolean;
+	labelledby?: string;
+}
+
+const { tools, filterable = false, labelledby } = Astro.props;
+---
+
+<ul class:list={['project-tech', { 'finder-tools': filterable }]} aria-labelledby={labelledby}>
+	{tools.map((item) => (
+		<li>
+			<button
+				class="project-tech-logo"
+				type="button"
+				aria-label={item.name}
+				aria-pressed={filterable ? 'false' : undefined}
+				aria-expanded={filterable ? undefined : 'false'}
+				data-tool={filterable ? toolKey(item) : undefined}
+				data-tech={filterable ? undefined : ''}
+			>
+				{item.slug ? (
+					<svg viewBox="0 0 128 128" aria-hidden="true" focusable="false">
+						<use href={`${spriteUrl}#${item.slug}`}></use>
+					</svg>
+				) : item.src ? (
+					<img src={item.src} alt="" aria-hidden="true" width="28" height="28" loading="lazy" />
+				) : (
+					<span class="project-tech-text" aria-hidden="true">{item.mono ?? item.name}</span>
+				)}
+				<span class="tip" aria-hidden="true">{item.name}</span>
+			</button>
+		</li>
+	))}
+</ul>
